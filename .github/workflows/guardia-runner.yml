@@ -1,0 +1,27 @@
+name: Guardia de runner
+
+# Impide reintroducir un `runs-on` que elija runner según Dependabot (ver
+# .github/scripts/guardia-runs-on.sh). Corre siempre en GitHub a propósito:
+# es la guardia de la regla de runners y no puede depender de esa regla.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+jobs:
+  guardia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Test de la guardia
+        run: bash .github/scripts/guardia-runs-on.test.sh
+      - name: Ningún runs-on elige runner según Dependabot
+        run: bash .github/scripts/guardia-runs-on.sh .
