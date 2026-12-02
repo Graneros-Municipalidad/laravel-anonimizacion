@@ -5,7 +5,11 @@ versionado según [SemVer](https://semver.org/lang/es/).
 
 ## [No publicado]
 
-Sin cambios de código desde `v1.1.0`.
+### Cambiado
+
+- El CI de las PR de Dependabot sigue la misma regla de runner que el resto
+  (`RUNNER_CI`): ya no se manda al Xeon, que está apagado. Una guardia en CI
+  impide volver a elegir runner según Dependabot.
 
 ## [1.1.0] — 2026-09-03
 
