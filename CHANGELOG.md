@@ -11,6 +11,12 @@ versionado según [SemVer](https://semver.org/lang/es/).
   (`RUNNER_CI`): ya no se manda al Xeon, que está apagado. Una guardia en CI
   impide volver a elegir runner según Dependabot.
 
+### Seguridad
+
+- `egulias/email-validator` entra en el conflicto con `<4.0.7`. En producción llega por `symfony/mailer`, y el rango del aviso (`<=4.0.5`) no dice dónde está el arreglo de verdad: el rechazo del CRLF suelto (`ca66ca0`, #443) y el arreglo del uso cuadrático de CPU con dominios Unicode largos (`e5e9c9f`, #444) solo entran en `4.0.7`. Con la `4.0.6`, que el aviso ya da por buena, la inyección de comandos SMTP y el denial of service siguen vivos.
+- `masterminds/html5` entra en el conflicto con `<2.15.1`. Hoy este paquete no arrastra `symfony/html-sanitizer` ni `dompdf`, así que el piso es defensivo: queda puesto antes de que el árbol cambie, no porque hoy haya un adoptante afectado. Cuando llegue, quedan cerrados desde el manifiesto el aviso `GHSA-c8mh-53w2-xfxq` (`<=2.13.0`) y el tope de profundidad de anidamiento (la propiedad `maxDepth` de `DOMTreeBuilder`), que solo existe en `2.15.1`.
+- **Qué se rompe al subir:** las aplicaciones que fijen `egulias/email-validator` por debajo de 4.0.7 tienen que subirlo a 4.0.7 o superior en la misma actualización, y las que resuelvan `symfony/html-sanitizer` tienen que subir `masterminds/html5` a 2.15.1 o superior. No hay que cambiar nada más: este paquete no exige Filament ni Livewire.
+
 ## [1.1.0] — 2026-09-03
 
 Todo lo de abajo está en el tag `v1.1.0` y **no** en `v1.0.0`. Se anota acá y no
